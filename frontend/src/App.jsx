@@ -14,7 +14,7 @@ function App() {
         <>
             <Background />
             <Navbar />
-            <main className="relative z-10">
+            <main className="relative z-10 md:ml-16">
                 <Hero />
                 <About />
                 <Skills />
