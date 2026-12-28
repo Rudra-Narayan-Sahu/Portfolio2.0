@@ -1,78 +1,85 @@
 import { motion } from 'framer-motion';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { useCounterAnimation } from '../hooks/useCounterAnimation';
-import { stats } from '../constants/data';
-import { containerVariants, itemVariants } from '../utils/animationVariants';
+import profileImg from '../assets/profile.png';
+import { aboutContent, personalInfo } from '../constants/data';
+import { IsometricCube } from '../components/ThemeDecor';
 
-const About = () => {
-  const [ref, isInView] = useScrollAnimation(0.2);
-
+export default function About() {
   return (
-    <section id="about" ref={ref} className="relative py-16 md:py-32 z-10">
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1920px]">
-        <motion.div
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={containerVariants}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-12"
-        >
-          <motion.div variants={itemVariants} className="space-y-6">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold">
-              About
-              <span className="block text-white">Me</span>
-            </h2>
-            <p className="text-sm sm:text-base md:text-lg text-[#B8C1BC] leading-relaxed">
-              I'm <strong className="text-white">Rudra Narayan Sahu</strong>, a 3rd year B.Tech student
-              at <strong className="text-white">GIET University, Gunupur</strong>, specializing in
-              Computer Science Engineering with <strong className="text-white">AI & Machine Learning</strong>.
-            </p>
-          </motion.div>
+    <section
+      id="about"
+      className="relative px-5 sm:px-10 md:px-12 lg:px-16 py-14 md:py-18 border-t border-white/[0.04]"
+    >
+      {/* Floating small orange cubes matching img-1 About section */}
+      <IsometricCube
+        size={34}
+        variant="orange"
+        rotate={-14}
+        className="hidden sm:block absolute top-14 left-6 md:left-12 pointer-events-none opacity-90"
+      />
+      <IsometricCube
+        size={46}
+        variant="orange"
+        rotate={12}
+        className="hidden md:block absolute bottom-10 right-8 lg:right-14 pointer-events-none"
+      />
+      <IsometricCube
+        size={26}
+        variant="dark"
+        rotate={-18}
+        className="hidden md:block absolute bottom-4 right-20 pointer-events-none opacity-80"
+      />
 
-          <motion.div variants={itemVariants} className="space-y-6 text-[#B8C1BC] leading-relaxed">
-            <p>
-              My coding journey started with Java fundamentals and has evolved into a comprehensive skill set
-              spanning full-stack development, Machine Learning, Deep Learning, Generative AI, and Agentic AI.
-              I believe in building impactful software that solves real-world problems.
-            </p>
-            <p>
-              From building an AI-powered resume screener to developing autonomous agent frameworks, I've worked
-              across 8+ projects that combine modern web technologies with cutting-edge AI. I'm driven by curiosity
-              and a commitment to consistent, disciplined learning.
-            </p>
-            <p>
-              Based in <strong className="text-white">Berhampur, Odisha</strong>, I'm always open to collaborating
-              on innovative projects that make a difference. Let's build something great together.
-            </p>
-          </motion.div>
+      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* Left: Crisp B&W Monochrome Portrait (matching img-1) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="md:col-span-5 flex justify-center"
+        >
+          <div className="relative w-full max-w-[265px] aspect-[4/4.3] bg-[#E5E3DF] overflow-hidden shadow-2xl border border-white/10 rounded-[2px]">
+            <img
+              src={profileImg}
+              alt={personalInfo.name}
+              className="w-full h-full object-cover object-top grayscale contrast-[1.08]"
+            />
+          </div>
         </motion.div>
 
+        {/* Right: About Content (matching img-1 typography & orange inline highlight) */}
         <motion.div
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={containerVariants}
-          className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-12 md:mt-20"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="md:col-span-7 space-y-5"
         >
-          {stats.map((stat, index) => (
-            <StatCard key={index} stat={stat} isInView={isInView} />
-          ))}
+          <p className="font-display text-sm sm:text-base font-medium text-[#F5F3F0] tracking-normal">About me</p>
+
+          <h2 className="font-display text-2xl sm:text-[1.9rem] font-semibold leading-[1.25] text-[#F5F3F0]">
+            {aboutContent.headingHighlightBefore}{' '}
+            <span className="text-[#E2632A]">{aboutContent.headingHighlightAccent}</span>{' '}
+            {aboutContent.headingHighlightAfter}
+          </h2>
+
+          <div className="space-y-3 text-[13px] sm:text-[13.5px] leading-[1.7] text-[#A69F97]">
+            {aboutContent.paragraphs.map((para, index) => (
+              <p key={index}>{para}</p>
+            ))}
+          </div>
+
+          {/* Factual Quick Metadata Strip */}
+          <div className="pt-2 flex flex-wrap gap-2.5">
+            <span className="px-3 py-1.5 text-[11px] font-medium bg-[#141110] border border-[#E2632A]/30 text-[#D6CFC8]">
+              {personalInfo.university}
+            </span>
+            <span className="px-3 py-1.5 text-[11px] font-medium bg-[#141110] border border-[#E2632A]/30 text-[#D6CFC8]">
+              {personalInfo.academicStatus}
+            </span>
+          </div>
         </motion.div>
       </div>
     </section>
   );
-};
-
-const StatCard = ({ stat, isInView }) => {
-  const count = useCounterAnimation(stat.value, isInView, 2);
-
-  return (
-    <motion.div
-      variants={itemVariants}
-      className="p-6 bg-[#111715]/50 backdrop-blur-sm border border-theme-color/20 rounded-lg hover:border-theme-color/50 transition"
-    >
-      <p className="text-4xl font-bold text-white mb-2">{count}+</p>
-      <p className="text-sm text-[#B8C1BC]">{stat.label}</p>
-    </motion.div>
-  );
-};
-
-export default About;
+}

@@ -15,7 +15,7 @@ const SpinnerIcon = () => (
       height: 16,
       borderRadius: '50%',
       border: '2px solid rgba(255,255,255,0.25)',
-      borderTopColor: '#ffffff',
+      borderTopColor: '#E2632A',
     }}
   />
 );
@@ -35,15 +35,15 @@ const TypingIndicator = () => (
         width: 34,
         height: 34,
         borderRadius: '50%',
-        background: 'linear-gradient(135deg, #ffffff, #aaaaaa)',
+        background: 'linear-gradient(135deg, #E2632A, #B54516)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
-        boxShadow: '0 0 12px rgba(255,255,255,0.35)',
+        boxShadow: '0 0 12px rgba(226,99,42,0.4)',
       }}
     >
-      <RiRobot2Line size={17} color="#0B0F0D" />
+      <RiRobot2Line size={17} color="#FFFFFF" />
     </div>
 
     {/* Bubble */}
@@ -67,7 +67,7 @@ const TypingIndicator = () => (
               width: 8,
               height: 8,
               borderRadius: '50%',
-              background: 'var(--theme-color, #ffffff)',
+              background: '#E2632A',
             }}
             animate={{
               y: [0, -7, 0],
@@ -308,12 +308,12 @@ const ChatAssistant = () => {
           borderRadius: '50%',
           border: 'none',
           cursor: 'pointer',
-          background: 'linear-gradient(135deg, #ffffff, #aaaaaa)',
-          boxShadow: '0 6px 28px rgba(255,255,255,0.5)',
+          background: 'linear-gradient(135deg, #E2632A, #B54516)',
+          boxShadow: '0 6px 28px rgba(226,99,42,0.45)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#0B0F0D',
+          color: '#FFFFFF',
         }}
         aria-label="Open AI Assistant"
       >
@@ -387,9 +387,9 @@ const ChatAssistant = () => {
               overflow: 'hidden',
               display: 'flex',
               flexDirection: 'column',
-              background: 'rgba(10, 14, 12, 0.97)',
+              background: 'rgba(28, 25, 23, 0.98)',
               backdropFilter: 'blur(24px)',
-              border: '1px solid rgba(255,255,255,0.22)',
+              border: '1px solid rgba(226,99,42,0.38)',
               boxShadow:
                 '0 24px 70px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.07)',
             }}
@@ -415,15 +415,15 @@ const ChatAssistant = () => {
                   width: 44,
                   height: 44,
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #ffffff, #aaaaaa)',
+                  background: 'linear-gradient(135deg, #E2632A, #B54516)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
-                  boxShadow: '0 0 16px rgba(255,255,255,0.4)',
+                  boxShadow: '0 0 16px rgba(226,99,42,0.4)',
                 }}
               >
-                <RiRobot2Line size={22} color="#0B0F0D" />
+                <RiRobot2Line size={22} color="#FFFFFF" />
               </div>
 
               <div style={{ flex: 1 }}>
@@ -651,21 +651,21 @@ const ChatAssistant = () => {
                     border: 'none',
                     cursor: canSend ? 'pointer' : 'not-allowed',
                     background: canSend
-                      ? 'linear-gradient(135deg, #ffffff, #aaaaaa)'
+                      ? 'linear-gradient(135deg, #E2632A, #B54516)'
                       : 'rgba(255,255,255,0.06)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
                     transition: 'background 0.25s',
-                    boxShadow: canSend ? '0 4px 14px rgba(255,255,255,0.35)' : 'none',
+                    boxShadow: canSend ? '0 4px 14px rgba(226,99,42,0.4)' : 'none',
                   }}
                   aria-label="Send message"
                 >
                   {isLoading ? (
                     <SpinnerIcon />
                   ) : (
-                    <FiSend size={16} color={canSend ? '#0B0F0D' : '#777777'} />
+                    <FiSend size={16} color={canSend ? '#FFFFFF' : '#777777'} />
                   )}
                 </motion.button>
               </div>

@@ -1,22 +1,133 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+:root {
+  --bg-outer: #181514;
+  --bg-frame: #211e1c;
+  --bg-card: #1d1a18;
+  --accent-orange: #e2632a;
+  --accent-orange-hover: #ef733b;
+  --text-primary: #f5f3f0;
+  --text-muted: #a69f97;
+  --theme-color-rgb: 226 99 42;
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
 html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-    width: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+  background-color: var(--bg-outer);
 }
 
 body {
-    margin: 0;
-    background: #0B0F0D;
-    color: white;
-    font-family: Inter, sans-serif;
-    overflow-x: hidden;
-    width: 100%;
+  margin: 0;
+  background-color: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 #root {
-    width: 100%;
-    overflow-x: hidden;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(226, 99, 42, 0.32);
+  color: #ffffff;
+}
+
+/* Signature burnt-orange fading border frame matching BlackOrange UI */
+.orange-frame-shell {
+  position: relative;
+  background: var(--bg-frame);
+  border-radius: 16px;
+}
+
+.orange-frame-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    #df6028 0%,
+    #b84819 30%,
+    rgba(223, 96, 40, 0.3) 56%,
+    #0e0c0b 86%,
+    #090807 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Hero card border highlight matching reference image */
+.orange-hero-shell {
+  position: relative;
+  background: var(--bg-frame);
+  border-radius: 16px;
+}
+
+.orange-hero-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(
+    125deg,
+    #e2632a 0%,
+    #c64e1c 28%,
+    rgba(226, 99, 42, 0.22) 55%,
+    #0c0a09 78%,
+    rgba(226, 99, 42, 0.32) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #181514;
+}
+::-webkit-scrollbar-thumb {
+  background: #332c28;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e2632a;
 }

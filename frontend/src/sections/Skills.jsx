@@ -1,92 +1,170 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { skills } from '../constants/data';
-import { containerVariants, itemVariants, scaleVariants } from '../utils/animationVariants';
 import {
   FaJava,
   FaPython,
   FaJs,
-  FaGlobe,
+  FaReact,
+  FaNodeJs,
+  FaGitAlt,
+  FaGithub,
+  FaDatabase,
   FaBrain,
+  FaMicrochip,
   FaCode,
-  FaTrophy,
+  FaServer,
+  FaLayerGroup,
+  FaShieldAlt,
+  FaNetworkWired,
+  FaTerminal,
+  FaSearch,
+  FaProjectDiagram,
+  FaEye,
+  FaCubes,
 } from 'react-icons/fa';
-import { SiCodeforces } from 'react-icons/si';
-import { GiArtificialIntelligence } from 'react-icons/gi';
-import { MdAutoAwesome, MdSmartToy } from 'react-icons/md';
-import { VscSymbolRuler } from 'react-icons/vsc';
+import {
+  SiNextdotjs,
+  SiTailwindcss,
+  SiFastapi,
+  SiPostgresql,
+  SiMysql,
+  SiMongodb,
+  SiRedis,
+  SiRust,
+  SiC,
+  SiExpress,
+  SiPrisma,
+  SiOpencv,
+  SiVercel,
+  SiPostman,
+  SiLangchain,
+  SiFramer,
+  SiSqlalchemy,
+  SiJsonwebtokens,
+  SiPydantic,
+  SiRender,
+} from 'react-icons/si';
+import { skillGroups } from '../constants/data';
 
-const skillIcons = {
+const iconMap = {
   java: FaJava,
   python: FaPython,
   javascript: FaJs,
-  globe: FaGlobe,
-  brain: FaBrain,
-  deeplearning: GiArtificialIntelligence,
-  sparkles: MdAutoAwesome,
-  robot: MdSmartToy,
-  code: VscSymbolRuler,
-  trophy: FaTrophy,
+  c: SiC,
+  rust: SiRust,
+  react: FaReact,
+  nextjs: SiNextdotjs,
+  tailwind: SiTailwindcss,
+  framer: SiFramer,
+  fastapi: SiFastapi,
+  nodejs: FaNodeJs,
+  express: SiExpress,
+  jwt: SiJsonwebtokens,
+  pydantic: SiPydantic,
+  api: FaServer,
+  postgresql: SiPostgresql,
+  mysql: SiMysql,
+  mongodb: SiMongodb,
+  redis: SiRedis,
+  qdrant: FaCubes,
+  chromadb: FaDatabase,
+  sqlalchemy: SiSqlalchemy,
+  prisma: SiPrisma,
+  shield: FaShieldAlt,
+  ml: FaBrain,
+  dl: FaProjectDiagram,
+  nlp: FaCode,
+  cv: FaEye,
+  cnn: FaLayerGroup,
+  opencv: SiOpencv,
+  langchain: SiLangchain,
+  langgraph: FaNetworkWired,
+  rag: FaDatabase,
+  llm: FaMicrochip,
+  mcp: FaTerminal,
+  search: FaSearch,
+  dsa: FaCode,
+  architecture: FaLayerGroup,
+  dbdesign: FaDatabase,
+  cache: SiRedis,
+  loadbalancer: FaNetworkWired,
+  git: FaGitAlt,
+  github: FaGithub,
+  vscode: FaTerminal,
+  postman: SiPostman,
+  vercel: SiVercel,
+  render: SiRender,
+  roboflow: FaEye,
 };
 
-const Skills = () => {
-  const [ref, isInView] = useScrollAnimation(0.2);
-
-  const skillCategories = [
-    { name: 'Programming Languages', items: skills.programming },
-    { name: 'Domains of Interest', items: skills.domains },
-    { name: 'Problem Solving', items: skills.problemsolving },
-  ];
+export default function Skills() {
+  const [activeTab, setActiveTab] = useState('core');
+  const currentGroup =
+    skillGroups.find((group) => group.id === activeTab) || skillGroups[0];
 
   return (
-    <section id="skills" ref={ref} className="relative py-16 md:py-32 z-10">
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-[1920px]">
-        <motion.div
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={containerVariants}
-        >
-          <motion.h2 variants={itemVariants} className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
-            Skills &
-            <span className="block text-white">Expertise</span>
-          </motion.h2>
+    <section
+      id="skills"
+      className="relative px-5 sm:px-10 md:px-12 lg:px-16 py-12 md:py-16 border-t border-white/[0.04]"
+    >
+      <div className="max-w-5xl mx-auto">
+        {/* Centered Title matching img-1 */}
+        <div className="text-center mb-10">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-[#F5F3F0]">
+            My Skills
+          </h2>
+          <p className="text-xs sm:text-sm text-[#9E968E] mt-2">
+            Technologies and engineering domains I work with across full-stack, backend, and AI systems.
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-10 md:mt-16">
-            {skillCategories.map((category, catIndex) => (
-              <motion.div key={category.name} custom={catIndex} variants={itemVariants}>
-                <h3 className="text-xl font-semibold mb-6 text-white">{category.name}</h3>
-                <div className="space-y-4">
-                  {category.items.map((skill, skillIndex) => (
-                    <SkillItem key={skill.name} skill={skill} index={skillIndex} />
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+          {/* Clean Category Switcher */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
+            {skillGroups.map((group) => {
+              const active = group.id === activeTab;
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  onClick={() => setActiveTab(group.id)}
+                  className={`px-3.5 py-1.5 text-xs font-medium rounded-[4px] border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#E2632A] border-[#E2632A] text-white'
+                      : 'bg-transparent border-white/10 text-[#9E968E] hover:border-[#E2632A]/60 hover:text-[#F5F3F0]'
+                  }`}
+                >
+                  {group.label}
+                </button>
+              );
+            })}
           </div>
+        </div>
+
+        {/* 6-column centered monochrome white icon + label grid (exact match to img-1) */}
+        <motion.div
+          key={currentGroup.id}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-y-7 gap-x-5 pt-2"
+        >
+          {currentGroup.items.map((skill) => {
+            const Icon = iconMap[skill.icon] || FaCode;
+            return (
+              <div
+                key={skill.name}
+                className="group flex flex-col items-center text-center gap-3 select-none"
+              >
+                <div className="w-11 h-11 flex items-center justify-center text-[#F5F3F0] group-hover:text-[#E2632A] group-hover:scale-110 transition-all duration-300">
+                  <Icon size={30} />
+                </div>
+                <span className="text-[11px] sm:text-xs font-medium text-[#A69F97] group-hover:text-[#F5F3F0] transition-colors duration-300">
+                  {skill.name}
+                </span>
+              </div>
+            );
+          })}
         </motion.div>
       </div>
     </section>
   );
-};
-
-const SkillItem = ({ skill, index }) => {
-  const IconComponent = skillIcons[skill.icon] || FaCode;
-
-  return (
-    <motion.div
-      custom={index}
-      variants={scaleVariants}
-      whileHover={{ scale: 1.05 }}
-      className="flex items-center gap-4 p-4 rounded-lg bg-[#111715]/50 backdrop-blur-sm border border-theme-color/20 hover:border-theme-color/50 transition group cursor-pointer"
-    >
-      <div className="text-2xl text-white group-hover:scale-110 transition">
-        <IconComponent />
-      </div>
-      <span className="text-[#B8C1BC] font-medium group-hover:text-white transition">
-        {skill.name}
-      </span>
-    </motion.div>
-  );
-};
-
-export default Skills;
+}

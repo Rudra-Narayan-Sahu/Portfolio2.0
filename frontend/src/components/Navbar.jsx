@@ -1,130 +1,162 @@
-﻿import { useEffect, useState } from "react";
-import { Link } from "react-scroll";
-import { Menu, X, Download, Home, User, Code, FolderOpen, Briefcase, Mail } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-
-const navItems = [
-  { name: "Home", to: "hero", icon: Home },
-  { name: "About", to: "about", icon: User },
-  { name: "Skills", to: "skills", icon: Code },
-  { name: "Projects", to: "projects", icon: FolderOpen },
-  { name: "Experience", to: "experience", icon: Briefcase },
-  { name: "Contact", to: "contact", icon: Mail },
-];
+import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FiMenu, FiX, FiGithub, FiLinkedin, FiYoutube, FiMail, FiCode } from 'react-icons/fi';
+import { navLinks, personalInfo } from '../constants/data';
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : 'unset';
-    return () => { document.body.style.overflow = 'unset'; };
-  }, [open]);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleNavigate = (id) => {
+    setMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <>
-      {/* Mobile menu button */}
-      <motion.button
-        className="fixed top-4 left-4 z-50 md:hidden w-11 h-11 rounded-full bg-[#111715]/90 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white"
-        onClick={() => setOpen(!open)}
-        whileTap={{ scale: 0.9 }}
-      >
-        {open ? <X size={20} /> : <Menu size={20} />}
-      </motion.button>
-
-      {/* Desktop sidebar */}
-      <aside className="hidden md:flex fixed left-0 top-0 h-full z-40 flex-col items-center py-8 px-3 bg-[#0B0F0D]/60 backdrop-blur-xl border-r border-white/5">
-        {/* Brand */}
-        <Link to="hero" smooth duration={500} className="mb-10 cursor-pointer">
-          <div className="w-10 h-10 rounded-full bg-white text-[#0B0F0D] flex items-center justify-center font-bold text-sm">
-            RS
-          </div>
-        </Link>
-
-        {/* Nav links */}
-        <div className="flex flex-col items-center gap-6 flex-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              smooth
-              duration={500}
-              spy
-              offset={-80}
-              className="group relative flex items-center justify-center w-10 h-10 rounded-xl text-[#B8C1BC] hover:text-white hover:bg-white/5 transition-all duration-300 cursor-pointer"
-              activeClass="!text-white !bg-white/10"
-            >
-              <item.icon size={20} />
-              <span className="absolute left-14 px-3 py-1.5 rounded-lg bg-[#1A1F1C] border border-white/10 text-xs text-white whitespace-nowrap opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                {item.name}
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        {/* Resume */}
-        <a
-          href="/resume.pdf"
-          download
-          className="w-10 h-10 rounded-xl bg-white text-[#0B0F0D] flex items-center justify-center hover:scale-105 transition"
+      <header className="relative z-30 flex items-center justify-between px-6 sm:px-10 md:px-12 pt-5 sm:pt-7 pb-2">
+        {/* Left Hamburger Icon (exact match to reference UI) */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Open navigation menu"
+          className="p-1.5 -ml-1.5 text-[#F5F3F0] hover:text-[#E2632A] transition-colors cursor-pointer"
         >
-          <Download size={18} />
+          <FiMenu size={20} />
+        </button>
+
+        {/* Centered Two-Tone Brand Mark (exact BlackOrange split style) */}
+        <a
+          href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavigate('hero');
+          }}
+          className="text-lg sm:text-[19px] tracking-tight select-none"
+        >
+          <span className="font-extrabold text-[#F5F3F0]">Rudra Narayan </span>
+          <span className="font-normal text-[#E2632A]">Sahu</span>
         </a>
-      </aside>
 
-      {/* Mobile sidebar overlay */}
+        {/* Right balanced spacer so brand stays dead-center */}
+        <div className="w-7" aria-hidden="true" />
+      </header>
+
+      {/* Slide-out Navigation Drawer */}
       <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
-            onClick={() => setOpen(false)}
-          >
+        {menuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
+            />
+
             <motion.aside
-              initial={{ x: "-100%" }}
+              initial={{ x: '-100%' }}
               animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed left-0 top-0 h-full w-64 bg-[#0B0F0D] border-r border-white/10 flex flex-col py-8 px-5"
-              onClick={(e) => e.stopPropagation()}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              className="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-[#181514] border-r border-[#E2632A]/30 p-7 flex flex-col justify-between"
             >
-              {/* Brand */}
-              <div className="text-xl font-bold mb-10">
-                Rudra<span className="text-white">.</span>
-              </div>
-
-              {/* Nav links */}
-              <div className="flex flex-col gap-2 flex-1">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    smooth
-                    duration={500}
-                    spy
-                    offset={-80}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-[#B8C1BC] hover:text-white hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                    activeClass="!text-white !bg-white/10"
+              <div>
+                <div className="flex items-center justify-between mb-10">
+                  <span className="text-xl tracking-tight">
+                    <span className="font-extrabold text-[#F5F3F0]">{personalInfo.brandFirst}</span>
+                    <span className="font-normal text-[#E2632A]">{personalInfo.brandSecond}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="p-2 text-[#9E968E] hover:text-white transition-colors cursor-pointer"
                   >
-                    <item.icon size={18} />
-                    <span className="text-sm font-medium">{item.name}</span>
-                  </Link>
-                ))}
+                    <FiX size={22} />
+                  </button>
+                </div>
+
+                <nav className="space-y-1.5">
+                  {navLinks.map((item, idx) => (
+                    <button
+                      key={item.to}
+                      type="button"
+                      onClick={() => handleNavigate(item.to)}
+                      className="w-full flex items-center gap-3 px-3 py-3 rounded text-left text-sm font-medium text-[#B5AEA7] hover:text-white hover:bg-[#E2632A]/12 transition-colors cursor-pointer group"
+                    >
+                      <span className="text-[11px] font-mono text-[#E2632A]/80 group-hover:text-[#E2632A]">
+                        0{idx + 1}
+                      </span>
+                      <span>{item.name}</span>
+                    </button>
+                  ))}
+                </nav>
               </div>
 
-              {/* Resume */}
-              <a
-                href="/resume.pdf"
-                download
-                className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-white text-[#0B0F0D] font-medium text-sm hover:scale-105 transition"
-              >
-                <Download size={16} />
-                Resume
-              </a>
+              <div className="pt-6 border-t border-white/10 space-y-4">
+                <p className="text-xs text-[#9E968E] leading-relaxed">
+                  {personalInfo.degree}
+                  <span className="block text-[#F5F3F0]/80 mt-0.5">{personalInfo.university}</span>
+                </p>
+                <div className="flex items-center gap-4 text-[#B5AEA7]">
+                  <a
+                    href={personalInfo.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className="hover:text-[#E2632A] transition-colors"
+                  >
+                    <FiGithub size={18} />
+                  </a>
+                  <a
+                    href={personalInfo.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="hover:text-[#E2632A] transition-colors"
+                  >
+                    <FiLinkedin size={18} />
+                  </a>
+                  <a
+                    href={personalInfo.links.leetcode}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LeetCode"
+                    className="hover:text-[#E2632A] transition-colors"
+                  >
+                    <FiCode size={18} />
+                  </a>
+                  <a
+                    href={personalInfo.links.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                    className="hover:text-[#E2632A] transition-colors"
+                  >
+                    <FiYoutube size={18} />
+                  </a>
+                  <a
+                    href={personalInfo.links.email}
+                    aria-label="Email"
+                    className="hover:text-[#E2632A] transition-colors"
+                  >
+                    <FiMail size={18} />
+                  </a>
+                </div>
+              </div>
             </motion.aside>
-          </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>
