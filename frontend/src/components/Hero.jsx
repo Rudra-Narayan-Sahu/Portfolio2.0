@@ -121,6 +121,11 @@ export default function Hero() {
             <img
               src={heroDevImg}
               alt="3D illustration of Rudra Narayan Sahu coding on a laptop with orange headphones"
+              width={1024}
+              height={1024}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-auto max-h-[42dvh] md:max-h-[60dvh] object-contain mx-auto select-none pointer-events-none"
               style={{
                 maskImage:

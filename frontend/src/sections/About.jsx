@@ -41,7 +41,11 @@ export default function About() {
           <div className="relative w-full max-w-[265px] aspect-[4/4.3] bg-[#E5E3DF] overflow-hidden shadow-2xl border border-white/10 rounded-[2px]">
             <img
               src={profileImg}
-              alt={personalInfo.name}
+              alt={`${personalInfo.name} — B.Tech CSE (AI & ML) undergraduate at GIET University`}
+              width={400}
+              height={460}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top grayscale contrast-[1.08]"
             />
           </div>
