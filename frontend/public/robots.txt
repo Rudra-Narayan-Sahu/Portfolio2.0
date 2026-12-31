@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://your-portfolio-domain.vercel.app/sitemap.xml
+Sitemap: https://www.rudranarayansahu.tech/sitemap.xml

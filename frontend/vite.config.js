@@ -22,7 +22,7 @@ function seoSiteUrlPlugin(siteUrl) {
           const content = fs.readFileSync(filePath, 'utf8');
           fs.writeFileSync(
             filePath,
-            content.replaceAll('https://your-portfolio-domain.vercel.app', cleanUrl),
+            content.replaceAll('https://www.rudranarayansahu.tech', cleanUrl),
             'utf8'
           );
         }
@@ -33,7 +33,7 @@ function seoSiteUrlPlugin(siteUrl) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const siteUrl = env.VITE_SITE_URL || 'https://your-portfolio-domain.vercel.app';
+  const siteUrl = env.VITE_SITE_URL || 'https://www.rudranarayansahu.tech';
 
   return {
     plugins: [react(), tailwindcss(), seoSiteUrlPlugin(siteUrl)],
